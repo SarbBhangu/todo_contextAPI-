@@ -1,8 +1,17 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
 
 export const TodoContext = createContext();
+
 export function TodoProvider({ children }) {
-  const [todos, setTodos] = useState([]);
+  
+  const [todos, setTodos] = useState(() => {
+  const savedTodos = localStorage.getItem("todos");
+  return savedTodos ? JSON.parse(savedTodos) : [];
+});
+
+useEffect(() => {
+  localStorage.setItem("todos", JSON.stringify(todos));
+}, [todos]);
 
   function addTodo(todoText) {
     const newTodo = {
