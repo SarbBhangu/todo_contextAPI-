@@ -1,9 +1,14 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
 export const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark");
+  
+    const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme ? savedTheme : "dark";
+});
+
 
   function toggleTheme() {
     if (theme === "dark") {
@@ -12,6 +17,11 @@ export function ThemeProvider({ children }) {
       setTheme("dark");
     }
   }
+
+  useEffect(() => {
+  localStorage.setItem("theme", theme);
+}, [theme]);
+
 
   return (
     <ThemeContext.Provider
