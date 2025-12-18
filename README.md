@@ -1,16 +1,34 @@
-# React + Vite
+# Context API
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Here I show my experience in designing multiple contexts, implementing providers, consuming context values in components, and handling more involved state updates. You will also explore basic persistence and optimization considerations with Context.
 
-Currently, two official plugins are available:
+## Objectives 
+- Design and implement multiple, independent contexts for different pieces of global state.
+- Create and use Context Providers to make state and dispatch functions available throughout the component tree.
+- Consume context values and functions in components using the useContext hook.
+- Manage complex state (e.g., an array of objects, filter states) using useState or useReducer within context providers.
+- Implement features requiring interaction between different contexts (e.g., filtering todos).
+- Add a persistence layer to a Context-based application (e.g., using localStorage).
+- Understand basic performance considerations when working with Context API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│ 
+│   ├── components/
+│   │   ├── TodoInput.jsx
+│   │   ├── TodoList.jsx
+│   │   ├── TodoItem.jsx
+│   │   ├── FilterButtons.jsx
+│   │   └── ThemeToggleButton.jsx
+│
+│   ├── contexts/
+│   │   ├── AppProviders.jsx
+│   │   ├── TodoContext.jsx
+│   │   ├── FilterContext.jsx
+│   │   └── ThemeContext.jsx
+``` 
+## How To Run
+- npm install
+- npm run dev
