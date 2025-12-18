@@ -3,12 +3,12 @@ import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
 
-import { TodoProvider } from "./contexts/TodoContext";
+import AppProviders from "./contexts/AppProviders";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <TodoProvider>
+    <AppProviders>
       <App />
-    </TodoProvider>
+    </AppProviders>
   </React.StrictMode>
 );
